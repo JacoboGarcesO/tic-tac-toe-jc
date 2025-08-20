@@ -1,357 +1,318 @@
-# 🎮 Tic-Tac-Toe: Guía para Enseñar JavaScript
+# 🎮 Tic-Tac-Toe: Guía para Enseñar Node.js y Express
 
 ## 📋 Información General del Curso
 
-**Proyecto:** Juego de Tic-Tac-Toe interactivo  
-**Duración:** 2 clases  
-**Nivel:** Intermedio  
-**Objetivo:** Aplicar conocimientos de JavaScript en un proyecto práctico completo  
+**Proyecto:** Servidor Express con Hot Reload para Tic-Tac-Toe  
+**Duración:** 1 clase  
+**Nivel:** Principiante en Node.js  
+**Objetivo:** Aprender a crear un servidor web con Express y implementar hot reload para desarrollo  
 
 ---
 
 ## 🚀 Descripción del Proyecto
 
-Este proyecto es un juego completo de Tic-Tac-Toe desarrollado con HTML, CSS y JavaScript vanilla.
+Este proyecto toma un juego de Tic-Tac-Toe estático (HTML, CSS y JavaScript) y lo convierte en una aplicación web servida por un servidor Express con funcionalidad de hot reload para mejorar la experiencia de desarrollo.
 
 ---
 
-## 🎯 CLASE 1: Fundamentos de JavaScript y Estructura del Proyecto (16 de agosto de 2025)
+## 📥 Instalación y Configuración
 
-### **Duración:** 120 minutos
+### **Prerrequisitos:**
+- Node.js (versión 16 o superior) - [Descargar aquí](https://nodejs.org/)
+- Git - [Descargar aquí](https://git-scm.com/)
+- Editor de código (VS Code recomendado)
 
-### **Objetivos de Aprendizaje:**
-- Comprender la estructura básica de JavaScript
-- Aprender sobre clases y métodos
-- Entender la manipulación del DOM
-- Implementar lógica básica del juego
+### **Paso 1: Clonar el Repositorio**
+```bash
+# Clonar el repositorio
+git clone https://github.com/JacoboGarcesO/tic-tac-toe-jc.git
 
-### **Preparación Previa:**
-
-#### **Conocimientos Previos Requeridos:**
-- HTML y CSS básico
-- JavaScript fundamentals (variables, funciones, arrays, objetos)
-- Estructuras de control (if/else, loops)
-- Estructuras de datos básicas
-
-### **Estructura de la Clase 1:**
-
-#### **1. Introducción (15 min)**
-- Presentación del proyecto final
-- Demostración del juego funcionando
-- Explicación de la estructura de archivos
-
-#### **2. Conceptos Fundamentales (30 min)**
-
-**Temas a cubrir:**
-```javascript
-// 1. Clases en JavaScript
-class TicTacToe {
-    constructor() {
-        // Explicar el constructor
-        this.board = Array(9).fill('');
-        this.currentPlayer = 'X';
-        this.gameActive = true;
-        this.scores = { X: 0, O: 0 };
-    }
-}
-
-// 2. Métodos y this
-// 3. Arrays y manipulación
-// 4. Selección de elementos DOM
+# Navegar al directorio del proyecto
+cd tic-tac-toe-jc
 ```
 
-**Actividades:**
-- Crear la clase básica
-- Inicializar propiedades
-- Explicar `this` y su contexto
-
-#### **3. Configuración Inicial (25 min)**
-
-**Implementar juntos:**
-```javascript
-initializeGame() {
-    this.cells = document.querySelectorAll('.cell');
-    this.currentPlayerDisplay = document.getElementById('current-player');
-    this.gameStatus = document.getElementById('game-status');
-    this.resetBtn = document.getElementById('reset-btn');
-    this.newGameBtn = document.getElementById('new-game-btn');
-    this.scoreX = document.getElementById('score-x');
-    this.scoreO = document.getElementById('score-o');
-    
-    this.addEventListeners();
-    this.updateDisplay();
-}
+### **Paso 2: Instalar Dependencias**
+```bash
+# Instalar todas las dependencias del proyecto
+npm install
 ```
 
-**Conceptos clave:**
-- `document.querySelectorAll()`
-- `document.getElementById()`
-- Diferencias entre NodeList y elementos individuales
-
-#### **4. Event Listeners (30 min)**
-
-**Implementar:**
-```javascript
-addEventListeners() {
-    this.cells.forEach(cell => {
-        cell.addEventListener('click', this.handleCellClick.bind(this));
-    });
-    
-    this.resetBtn.addEventListener('click', this.resetGame.bind(this));
-    this.newGameBtn.addEventListener('click', this.newGame.bind(this));
-}
-
-handleCellClick(event) {
-    const cell = event.target;
-    const index = parseInt(cell.getAttribute('data-index'));
-    
-    if (this.board[index] !== '' || !this.gameActive) {
-        return;
-    }
-    
-    this.makeMove(index, cell);
-}
+### **Paso 3: Ejecutar el Servidor**
+```bash
+# Iniciar el servidor de desarrollo
+npm start
 ```
 
-**Conceptos clave:**
-- `addEventListener()`
-- `bind()` y contexto de `this`
-- `event.target`
-- `getAttribute()`
-- `parseInt()`
+### **Paso 4: Abrir en el Navegador**
+Abre tu navegador y ve a: `http://localhost:3000`
 
-#### **5. Práctica en Vivo y Dinámica de Refuerzo (25 min)**
-
-- Dinámica "Code Challenge" (15 min)
-  - Dividir la clase en equipos pequeños (mínimo 2, máximo 3)
-  - Cada equipo recibe un pequeño desafío de código relacionado con los conceptos vistos:
-    - Modificar el estilo de las X/O
-    - Añadir un contador de tiempo por turno
-    - Implementar un mensaje personalizado de victoria
-    - Añadir un botón de reinicio
-    - Añadir un botón de nuevo juego
-    - Añadir un contador de puntuación
-    - Añadir un contador de turnos
-  - Los equipos tienen 10 minutos para implementar su desafío
-  - Presentación rápida de soluciones y discusión grupal
+### **¡Listo! 🎉**
+Ahora puedes modificar los archivos en la carpeta `public/` y ver los cambios automáticamente en el navegador.
 
 ---
 
-## 🎯 CLASE 2: Lógica del Juego y Funcionalidades Avanzadas (23 de agosto de 2025)
+---
+
+## 🎯 CLASE: De Sitio Estático a Servidor Express con Hot Reload
 
 ### **Duración:** 90-120 minutos
 
 ### **Objetivos de Aprendizaje:**
-- Implementar lógica de victoria
-- Manejar estados del juego
-- Trabajar con arrays multidimensionales
-- Implementar funciones de reset y puntuación
+- Entender qué es Node.js y para qué se usa
+- Aprender los conceptos básicos de Express.js
+- Configurar un servidor web básico
+- Implementar hot reload para desarrollo
+- Comprender la diferencia entre frontend y backend
 
 ### **Preparación Previa:**
 
-#### **Continuación Directa (5 min):**
-- Verificar que el código de la clase anterior funciona
-- Breve repaso de los conceptos implementados
+#### **Conocimientos Previos Requeridos:**
+- JavaScript básico (variables, funciones, objetos)
+- HTML y CSS básico
+- Conceptos básicos de terminal/línea de comandos
+- Comprensión de archivos y carpetas
 
-### **Estructura de la Clase 2:**
+### **Estructura de la Clase:**
 
-#### **1. Lógica de Movimientos (25 min)**
-
-**Implementar:**
-```javascript
-makeMove(index, cell) {
-    this.board[index] = this.currentPlayer;
-    cell.textContent = this.currentPlayer;
-    cell.classList.add(this.currentPlayer.toLowerCase());
-    
-    if (this.checkWinner()) {
-        this.handleGameEnd('win');
-    } else if (this.checkDraw()) {
-        this.handleGameEnd('draw');
-    } else {
-        this.switchPlayer();
-    }
-}
-
-switchPlayer() {
-    this.currentPlayer = this.currentPlayer === 'X' ? 'O' : 'X';
-    this.updateDisplay();
-}
-```
+#### **1. Introducción a Node.js y Express (20 min)**
 
 **Conceptos clave:**
-- Modificación de arrays
-- `textContent` vs `innerHTML`
-- `classList.add()`
-- Flujo condicional
-- Operador ternario
+- ¿Qué es Node.js?
+- ¿Qué es un servidor web?
+- ¿Qué es Express.js?
+- Diferencia entre sitio estático y dinámico
 
-#### **2. Detección de Victoria (35 min)**
+**Demostración:**
+- Mostrar el juego funcionando como sitio estático (abriendo index.html)
+- Mostrar el mismo juego funcionando en el servidor Express
+- Explicar las ventajas del servidor
 
-**Implementar paso a paso:**
-```javascript
-checkWinner() {
-    // Definir condiciones de victoria
-    this.winningConditions = [
-        [0, 1, 2], [3, 4, 5], [6, 7, 8], // Filas
-        [0, 3, 6], [1, 4, 7], [2, 5, 8], // Columnas
-        [0, 4, 8], [2, 4, 6] // Diagonales
-    ];
-    
-    for (let condition of this.winningConditions) {
-        const [a, b, c] = condition;
-        if (this.board[a] && 
-            this.board[a] === this.board[b] && 
-            this.board[a] === this.board[c]) {
-            this.highlightWinningCells(condition);
-            return true;
-        }
-    }
-    return false;
-}
+#### **2. Configuración del Entorno (15 min)**
 
-checkDraw() {
-    return this.board.every(cell => cell !== '');
-}
+**Paso a paso:**
+```bash
+# Verificar instalación de Node.js
+node --version
+npm --version
 
-highlightWinningCells(winningCondition) {
-    winningCondition.forEach(index => {
-        this.cells[index].classList.add('winning');
-    });
-}
+# Inicializar proyecto (si empezamos desde cero)
+npm init -y
+
+# Instalar Express
+npm install express
 ```
 
-**Conceptos clave:**
-- Arrays bidimensionales
-- Destructuring assignment `[a, b, c]`
-- `for...of` loops
-- Operadores lógicos
-- Comparaciones múltiples
-- Método `every()`
+**Conceptos:**
+- ¿Qué es npm?
+- ¿Qué es package.json?
+- ¿Qué son las dependencias?
 
-#### **3. Gestión de Estados (20 min)**
+#### **3. Creando el Servidor Básico (25 min)**
 
-**Implementar:**
+**Crear server.js paso a paso:**
 ```javascript
-handleGameEnd(result) {
-    this.gameActive = false;
-    
-    if (result === 'win') {
-        this.scores[this.currentPlayer]++;
-        this.gameStatus.textContent = `Player ${this.currentPlayer} Wins! 🎉`;
-        this.gameStatus.className = 'game-status winner';
-    } else {
-        this.gameStatus.textContent = "It's a Draw! 🤝";
-        this.gameStatus.className = 'game-status draw';
-    }
-    
-    this.updateScoreDisplay();
-}
+// Paso 1: Importar Express
+const express = require('express');
+const path = require('path');
 
-updateDisplay() {
-    this.currentPlayerDisplay.textContent = this.currentPlayer;
-    this.currentPlayerDisplay.style.color = this.currentPlayer === 'X' ? '#e53e3e' : '#3182ce';
-}
+// Paso 2: Crear la aplicación
+const app = express();
+const PORT = 3000;
 
-updateScoreDisplay() {
-    this.scoreX.textContent = this.scores.X;
-    this.scoreO.textContent = this.scores.O;
-}
-```
+// Paso 3: Configurar archivos estáticos
+app.use(express.static(path.join(__dirname, 'public')));
 
-**Conceptos clave:**
-- Objetos para almacenar datos
-- Template literals
-- Manejo de estados booleanos
-- Modificación de estilos CSS desde JS
+// Paso 4: Ruta principal
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
 
-#### **4. Funciones de Reset (15 min)**
-
-**Implementar:**
-```javascript
-resetGame() {
-    this.board = Array(9).fill('');
-    this.currentPlayer = 'X';
-    this.gameActive = true;
-    
-    this.cells.forEach(cell => {
-        cell.textContent = '';
-        cell.className = 'cell';
-    });
-    
-    this.gameStatus.textContent = '';
-    this.gameStatus.className = 'game-status';
-    this.updateDisplay();
-}
-
-newGame() {
-    this.resetGame();
-    this.scores = { X: 0, O: 0 };
-    this.updateScoreDisplay();
-}
-```
-
-#### **5. Inicialización del Juego (10 min)**
-
-**Implementar:**
-```javascript
-// Al final del archivo
-document.addEventListener('DOMContentLoaded', () => {
-    new TicTacToe();
+// Paso 5: Iniciar servidor
+app.listen(PORT, () => {
+    console.log(`Servidor corriendo en http://localhost:${PORT}`);
 });
 ```
+
+**Conceptos clave:**
+- `require()` vs `import`
+- Middleware en Express
+- Rutas y métodos HTTP
+- `__dirname` y rutas de archivos
+
+#### **4. Implementando Hot Reload (30 min)**
+
+**Instalar dependencias adicionales:**
+```bash
+npm install chokidar socket.io
+```
+
+**Actualizar server.js:**
+```javascript
+// Agregar imports
+const chokidar = require('chokidar');
+const { Server } = require('socket.io');
+const http = require('http');
+
+// Crear servidor HTTP y Socket.IO
+const server = http.createServer(app);
+const io = new Server(server);
+
+// Configurar Socket.IO
+io.on('connection', (socket) => {
+    console.log('Cliente conectado para hot reload');
+});
+
+// Configurar watcher
+const watcher = chokidar.watch('./public', {
+    ignored: /node_modules/,
+    persistent: true,
+    ignoreInitial: true
+});
+
+watcher.on('change', (filePath) => {
+    console.log(`Archivo modificado: ${filePath}`);
+    io.emit('reload');
+});
+
+// Cambiar app.listen por server.listen
+server.listen(PORT, () => {
+    console.log(`🚀 Servidor corriendo en http://localhost:${PORT}`);
+    console.log('🔄 Hot reload activado');
+});
+```
+
+**Conceptos clave:**
+- WebSockets y comunicación en tiempo real
+- File watchers
+- Eventos del sistema de archivos
+
+#### **5. Configurando el Cliente para Hot Reload (20 min)**
+
+**Agregar al HTML (antes de cerrar </body>):**
+```html
+<!-- Socket.IO client -->
+<script src="/socket.io/socket.io.js"></script>
+<script>
+    // Conectar con el servidor
+    const socket = io();
+    
+    // Escuchar evento de recarga
+    socket.on('reload', () => {
+        console.log('🔄 Recargando página...');
+        window.location.reload();
+    });
+    
+    // Mostrar estado de conexión
+    socket.on('connect', () => {
+        console.log('✅ Conectado al servidor de desarrollo');
+    });
+</script>
+```
+
+**Conceptos clave:**
+- Cliente Socket.IO
+- Eventos del navegador
+- `window.location.reload()`
+
+#### **6. Pruebas y Demostración (10 min)**
+
+**Actividades:**
+- Modificar estilos CSS y ver cambios automáticos
+- Cambiar texto en HTML y observar la recarga
+- Modificar JavaScript y verificar funcionamiento
+- Explicar el flujo completo del hot reload
+
+---
+
+## 📁 Estructura del Proyecto
+
+```
+tic-tac-toe/
+├── public/                 # Archivos estáticos (frontend)
+│   ├── assets/
+│   │   ├── css/
+│   │   │   └── style.css   # Estilos del juego
+│   │   └── js/
+│   │       └── script.js   # Lógica del juego
+│   └── index.html          # Página principal
+├── server.js               # Servidor Express
+├── package.json            # Configuración del proyecto
+├── package-lock.json       # Versiones exactas de dependencias
+└── README.md               # Este archivo
+```
+
+### **Explicación de Archivos:**
+
+- **`public/`**: Contiene todos los archivos que el navegador puede acceder directamente
+- **`server.js`**: El servidor Express que sirve los archivos y maneja el hot reload
+- **`package.json`**: Define las dependencias y scripts del proyecto
+- **`node_modules/`**: Carpeta generada automáticamente con las dependencias (no se sube a Git)
 
 ---
 
 ## 🛠️ Metodología de Enseñanza
 
 ### **Enfoque Práctico:**
-- **Coding en vivo:** Todo el código se desarrolla en tiempo real durante la clase
+- **Coding en vivo:** Todo el código del servidor se desarrolla paso a paso durante la clase
+- **De lo simple a lo complejo:** Empezamos con un servidor básico y agregamos funcionalidades
 - **Aprendizaje colaborativo:** Los estudiantes participan activamente en la construcción
-- **Sin tareas:** Todo el aprendizaje ocurre durante las sesiones
-- **Aplicación inmediata:** Los conceptos se aplican directamente al proyecto
+- **Aplicación inmediata:** Cada concepto se prueba inmediatamente en el navegador
+
+### **Metodología Incremental:**
+1. **Servidor básico** → Servir archivos estáticos
+2. **Agregar dependencias** → Instalar chokidar y socket.io
+3. **Implementar watcher** → Detectar cambios en archivos
+4. **Configurar WebSockets** → Comunicación en tiempo real
+5. **Cliente JavaScript** → Recibir señales de recarga
 
 ---
 
 ## 📊 Evaluación y Seguimiento
 
 ### **Criterios de Evaluación:**
-- ✅ Comprensión de clases y métodos
-- ✅ Manipulación correcta del DOM
-- ✅ Implementación de lógica de juego
-- ✅ Manejo de eventos
-- ✅ Gestión de estados
+- ✅ Comprensión de Node.js y su propósito
+- ✅ Configuración correcta de Express
+- ✅ Implementación de middleware para archivos estáticos
+- ✅ Configuración de Socket.IO para comunicación en tiempo real
+- ✅ Implementación funcional de hot reload
 
 ### **Proyecto Final:**
-Los estudiantes deben tener un juego de Tic-Tac-Toe completamente funcional con:
-- Detección de victoria
-- Manejo de empates
-- Sistema de puntuación
-- Funciones de reset
-- Interfaz responsive
+Los estudiantes deben tener un servidor Express completamente funcional con:
+- Servicio de archivos estáticos
+- Hot reload automático
+- Comunicación WebSocket
+- Detección de cambios en archivos
+- Logs informativos en consola
 
 ---
 
 ## 📚 Recursos Adicionales
 
-### **Recursos de Consulta (Opcionales):**
-- [Documentación de MDN sobre DOM](https://developer.mozilla.org/es/docs/Web/API/Document_Object_Model)
-- [Referencia de métodos de arrays](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array)
-- [Clases en JavaScript](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Classes)
+### **Documentación Oficial:**
+- [Node.js Documentation](https://nodejs.org/docs/)
+- [Express.js Guide](https://expressjs.com/)
+- [Socket.IO Documentation](https://socket.io/docs/)
+- [Chokidar Documentation](https://github.com/paulmillr/chokidar)
 
-### **Extensiones Opcionales:**
-- Guardar puntuaciones en localStorage
-- Agregar sonidos al juego
+### **Extensiones Opcionales para Practicar:**
+- Agregar rutas adicionales (ej: `/about`, `/api/status`)
+- Implementar middleware de logging personalizado
+- Agregar variables de entorno con dotenv
+- Configurar diferentes puertos para desarrollo y producción
+- Implementar compresión gzip
+- Agregar CORS para APIs
 
 ---
 
 ## 💡 Consejos para el Instructor
 
-2. **Coding en vivo:** Escribir todo el código durante la clase
-3. **Participación activa:** Los estudiantes sugieren soluciones y mejoras
-4. **Debugging colaborativo:** Resolver errores en conjunto
-5. **Enfoque práctico:** Mínima teoría, máxima implementación
-6. **Proyecto completo:** Terminar con un juego 100% funcional en las 2 clases
+1. **Verificar instalaciones:** Asegurarse de que todos tengan Node.js instalado antes de empezar
+2. **Coding en vivo:** Escribir todo el código del servidor durante la clase
+3. **Explicar cada línea:** Node.js puede ser confuso para principiantes
+4. **Mostrar errores comunes:** Demostrar qué pasa si falta una dependencia o hay un error de sintaxis
+5. **Probar constantemente:** Reiniciar el servidor después de cada cambio importante
+6. **Enfoque práctico:** Mínima teoría, máxima implementación
+7. **Comparar con sitio estático:** Mostrar las diferencias y ventajas constantemente
 
 ---
 
@@ -359,19 +320,43 @@ Los estudiantes deben tener un juego de Tic-Tac-Toe completamente funcional con:
 
 | Dificultad | Solución |
 |------------|----------|
-| Concepto de `this` | Usar ejemplos simples y diagramas |
-| Event listeners | Demostrar con console.log |
-| Arrays bidimensionales | Dibujar en excalidraw |
-| Debugging | Enseñar console.log y breakpoints |
-| Binding de funciones | Explicar contexto paso a paso |
-| Manipulación del DOM | Práctica con elementos simples |
+| Node.js no instalado | Tener instaladores listos o usar replit.com |
+| Puertos ocupados | Enseñar a cambiar el puerto en el código |
+| Errores de sintaxis | Usar console.log para debugging |
+| Módulos no encontrados | Explicar npm install y verificar package.json |
+| Socket.IO no conecta | Verificar que el script esté en el HTML |
+| Hot reload no funciona | Revisar que los archivos estén en /public |
+| Problemas de rutas | Explicar rutas absolutas vs relativas |
+| EADDRINUSE error | Enseñar a matar procesos en terminal |
 
 ---
+
+## 🔧 Comandos Útiles
+
+### **Durante el Desarrollo:**
+```bash
+# Iniciar el servidor
+npm start
+
+# Instalar nueva dependencia
+npm install nombre-paquete
+
+# Ver versión de Node.js
+node --version
+
+# Matar proceso en puerto 3000 (Windows)
+netstat -ano | findstr :3000
+taskkill /PID <PID> /F
+
+# Matar proceso en puerto 3000 (Mac/Linux)
+lsof -ti:3000 | xargs kill
+```
 
 ### **Controles del Juego:**
 - **Clic en celda:** Realizar movimiento
 - **Reset Game:** Reiniciar partida (mantiene puntuación)
 - **New Game:** Nuevo juego completo (resetea puntuación)
+- **Hot Reload:** Automático al guardar archivos en /public
 
 ---
 
@@ -379,38 +364,46 @@ Los estudiantes deben tener un juego de Tic-Tac-Toe completamente funcional con:
 
 Al completar este proyecto, los estudiantes habrán aprendido:
 
-### **Conceptos de JavaScript:**
-- ✅ Clases y constructores
-- ✅ Métodos y propiedades
-- ✅ Manipulación del DOM
-- ✅ Event listeners
-- ✅ Arrays y métodos de arrays
-- ✅ Objetos y propiedades
-- ✅ Condicionales y bucles
-- ✅ Template literals
-- ✅ Destructuring
+### **Conceptos de Node.js:**
+- ✅ Qué es Node.js y para qué se usa
+- ✅ Sistema de módulos con `require()`
+- ✅ Diferencia entre frontend y backend
+- ✅ Gestión de dependencias con npm
+- ✅ Estructura de un proyecto Node.js
 
-### **Conceptos de Programación:**
-- ✅ Lógica de juegos
-- ✅ Gestión de estados
-- ✅ Validación de datos
-- ✅ Manejo de eventos
-- ✅ Debugging básico
+### **Conceptos de Express:**
+- ✅ Creación de un servidor web básico
+- ✅ Middleware para archivos estáticos
+- ✅ Rutas y métodos HTTP
+- ✅ Manejo de puertos y configuración
 
-### **Buenas Prácticas:**
-- ✅ Código limpio y organizado
-- ✅ Separación de responsabilidades
-- ✅ Nomenclatura descriptiva
-- ✅ Comentarios útiles
+### **Conceptos de Desarrollo Web:**
+- ✅ Comunicación en tiempo real con WebSockets
+- ✅ File watchers y detección de cambios
+- ✅ Hot reload para desarrollo
+- ✅ Diferencia entre desarrollo y producción
+
+### **Herramientas de Desarrollo:**
+- ✅ Terminal y línea de comandos
+- ✅ Gestión de procesos
+- ✅ Debugging con console.log
+- ✅ Manejo de errores comunes
 
 ---
 
 ## 📝 Notas Finales
 
-Este proyecto proporciona una base sólida para enseñar JavaScript de manera práctica y divertida. Los estudiantes no solo aprenden conceptos técnicos, sino que también desarrollan un proyecto completo que pueden mostrar y seguir mejorando.
+Este proyecto proporciona una excelente introducción a Node.js y Express de manera práctica. Los estudiantes aprenden conceptos fundamentales del desarrollo backend mientras ven resultados inmediatos en el navegador.
 
-**¡Buena suerte con tus clases! 🚀**
+### **Próximos Pasos Sugeridos:**
+1. **APIs REST:** Crear endpoints para guardar/cargar partidas
+2. **Base de Datos:** Conectar con MongoDB o PostgreSQL
+3. **Autenticación:** Implementar login de usuarios
+4. **Deploy:** Subir a Heroku, Vercel o Railway
+5. **Testing:** Agregar pruebas con Jest
+
+**¡Buena suerte con tu clase! 🚀**
 
 ---
 
-*Desarrollado como material educativo para enseñanza de JavaScript*
+*Desarrollado como material educativo para enseñanza de Node.js y Express*
